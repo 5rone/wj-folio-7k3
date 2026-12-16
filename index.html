@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>전원정 | UI/UX 디자이너 포트폴리오</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="AI 활용·사람과 협업·소통 잘하는 UI/UX 디자이너 | 웹에이전시·SI 개발회사 10년">
+<meta property="og:title" content="전원정 | UI/UX 디자이너 포트폴리오">
+<meta property="og:description" content="AI 활용·사람과 협업·소통 잘하는 UI/UX 디자이너 | 웹에이전시·SI 개발회사 10년">
+<meta name="claude:search" content="UI/UX 디자이너 전원정의 포트폴리오 사이트. 히어로 물방울, 소개·경력, 숫자와 브랜드 로고 띠, 일하는 방식 4단계, 서비스 카드, 대표 프로젝트, 작업 목록, 자기소개서·경력기술서 창.">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/jw.jpg" as="image">
+<link rel="preload" href="images/wy.jpg" as="image">
+<link rel="preload" href="images/uplus.jpg" as="image">
+<link rel="preload" href="images/pos.jpg?v=20261216205834" as="image">
+<link rel="preload" href="images/ra.jpg?v=20261216234635" as="image">
+<link rel="stylesheet" href="style.css?v=20261217053120">
+<script>
+  /* 다크/라이트: 처음엔 다크. 한 번 바꾸면 이 브라우저에서 기억 */
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ============ 헤더: Portfolio(→ 대표 프로젝트) · 다크/라이트 전환 ============ -->
+<header class="site-header" data-site-header>
+  <div class="gnb">
+    <a class="logo" href="#top">WONJEONG</a>
+    <div class="gnb__right">
+      <nav aria-label="주 메뉴">
+        <ul class="gnb__menu">
+          <li><a class="gnb__link" href="#projects">Portfolio</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="라이트 모드로 바꾸기" aria-pressed="false" data-theme-toggle>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main">
+<!-- ============ 01 히어로 (가운데 줄은 물방울 뒤 외곽선) ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__fit">
+    <div class="hero__stage">
+      <h1 class="hero__title" id="hero-title">
+        <span class="sr-only">전원정 — 앱·웹 서비스 기획·디자인</span>
+        <span class="hero__line">Think,</span>
+        <span class="hero__line hero__line--back">Design,</span>
+        <span class="hero__line">Deliver.</span>
+      </h1>
+      <div class="hero__poster" data-ripple><div class="hero__orb" aria-hidden="true"></div></div>
+    </div>
+  </div>
+  <div class="hero__desc">
+    <p><span class="nw">AI 활용·사람과 협업·소통 잘하는 UI/UX 디자이너</span> <span class="nw">| 웹에이전시·SI 개발회사 10년</span></p>
+    <div class="hero__btns">
+      <a class="btn btn--primary btn--l" href="#contact">연락하기 →</a>
+      <a class="btn btn--outline btn--l" href="#projects">대표 프로젝트</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 소개 (배경 그림: 가운데 작은 사각형 → 섹션 전체로 펼쳐짐) ============ -->
+<section class="intro intro--merged">
+  <span class="v-line" aria-hidden="true"></span>
+  <div class="intro__stage" data-intro-stage>
+  <div class="intro__bg" aria-hidden="true"><img src="images/intro-bg.jpg" alt="" decoding="async"></div>
+  <div class="wide">
+    <div class="intro__about">
+      <div class="intro__about-head">
+        <div class="intro__lead">
+          <h2 class="t-display-l">UI/UX<br>DESIGNER</h2>
+          <p class="t-body-l c-sub intro__desc">사용자의 니즈를 분석해 서비스의 기능을 정의하고<br class="pc-only"> 프로젝트 비즈니스 모델을 리딩합니다.<br class="pc-only"> 개발 환경을 이해한 정보 구조(IA) 설계 위에 브랜드 UI를 더해,<br class="pc-only"> 사용성과 시각적 완성도를 갖춘 화면을 만듭니다.</p>
+        </div>
+      </div>
+      <dl class="intro__facts">
+        <div class="fact"><dt class="fact__label">NAME</dt><dd class="fact__value">전원정</dd></div>
+        <div class="fact"><dt class="fact__label">ROLE</dt><dd class="fact__value">UI/UX 디자이너</dd></div>
+        <div class="fact"><dt class="fact__label">CAREER</dt><dd class="fact__value"><span class="nw">디자인미술대학 산업디자인과 →</span><br><span class="nw">웹에이전시 디자이너 →</span> <span class="nw">SI 개발회사 기획자 · PM</span></dd></div>
+        <div class="fact"><dt class="fact__label">STRENGTH</dt><dd class="fact__value"><span class="nw">프로젝트 리딩 ·</span> <span class="nw">논리적인 화면 설계 ·</span> <span class="nw">사용성을 고려한 디자인</span></dd></div>
+        <div class="fact">
+          <dt class="fact__label">TOOLS</dt>
+          <dd class="fact__chips tool-groups">
+            <div class="tool-group"><span class="chip-group"><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 38 57"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg></span>Figma</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#C43E1C"/><text x="18" y="25" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">P</text></svg></span>PowerPoint</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#217346"/><text x="18" y="25" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">X</text></svg></span>Excel</span><span class="chip chip--tech chip--tool"><span class="tool-ico tool-ico--tile" aria-hidden="true"><img src="icons/notion.png" alt=""></span>Notion</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><g stroke="#C9785A" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="15.5" x2="18" y2="3"/><line x1="19.25" y1="15.84" x2="24.5" y2="6.74"/><line x1="20.16" y1="16.75" x2="30.99" y2="10.5"/><line x1="20.5" y1="18" x2="31" y2="18"/><line x1="20.16" y1="19.25" x2="30.99" y2="25.5"/><line x1="19.25" y1="20.16" x2="24.5" y2="29.26"/><line x1="18" y1="20.5" x2="18" y2="33"/><line x1="16.75" y1="20.16" x2="11.5" y2="29.26"/><line x1="15.84" y1="19.25" x2="5.01" y2="25.5"/><line x1="15.5" y1="18" x2="5" y2="18"/><line x1="15.84" y1="16.75" x2="5.01" y2="10.5"/><line x1="16.75" y1="15.84" x2="11.5" y2="6.74"/></g></svg></span>Claude</span></span></div>
+            <div class="tool-group"><span class="chip-group"><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img src="icons/figma-make.png" alt=""></span>Figma Make</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#470137"/><text x="18" y="24" font-family="Arial,sans-serif" font-size="13.5" font-weight="700" fill="#FF61F6" text-anchor="middle">Xd</text></svg></span>Adobe XD</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#001E36"/><text x="18" y="24" font-family="Arial,sans-serif" font-size="13.5" font-weight="700" fill="#31A8FF" text-anchor="middle">Ps</text></svg></span>Photoshop</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#310000"/><text x="18" y="24" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#FF9A00" text-anchor="middle">Ai</text></svg></span>Illustrator</span><span class="chip chip--tech chip--tool"><span class="tool-ico tool-ico--tile" aria-hidden="true"><img src="icons/capcut.png" alt=""></span>CapCut</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#00005B"/><text x="18" y="24" font-family="Arial,sans-serif" font-size="13.5" font-weight="700" fill="#9999FF" text-anchor="middle">Ae</text></svg></span>After Effects</span></span></div>
+            <div class="tool-group"><span class="chip-group"><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 36 36"><g stroke="#C9785A" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="15.5" x2="18" y2="3"/><line x1="19.25" y1="15.84" x2="24.5" y2="6.74"/><line x1="20.16" y1="16.75" x2="30.99" y2="10.5"/><line x1="20.5" y1="18" x2="31" y2="18"/><line x1="20.16" y1="19.25" x2="30.99" y2="25.5"/><line x1="19.25" y1="20.16" x2="24.5" y2="29.26"/><line x1="18" y1="20.5" x2="18" y2="33"/><line x1="16.75" y1="20.16" x2="11.5" y2="29.26"/><line x1="15.84" y1="19.25" x2="5.01" y2="25.5"/><line x1="15.5" y1="18" x2="5" y2="18"/><line x1="15.84" y1="16.75" x2="5.01" y2="10.5"/><line x1="16.75" y1="15.84" x2="11.5" y2="6.74"/></g></svg></span>Claude Code</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img src="icons/codex.png" alt=""></span>Codex</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img src="icons/html.png" alt=""></span>HTML</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img src="icons/css.png" alt=""></span>CSS</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img src="icons/js.png" alt=""></span>JavaScript</span></span></div>
+            <div class="tool-group"><span class="chip-group"><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img class="tool-mono" src="icons/rhino.png" alt=""></span>Rhino</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img class="tool-mono" src="icons/3dsmax.png" alt=""></span>3ds Max</span><span class="chip chip--tech chip--tool"><span class="tool-ico" aria-hidden="true"><img class="tool-mono" src="icons/sketchup.png" alt=""></span>SketchUp</span></span></div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ 03 숫자 + 브랜드 로고 띠 (로고는 data.js SITE.clients) ============ -->
+<section class="numbers">
+  <span class="v-line" aria-hidden="true"></span>
+  <div class="numbers__body">
+    <div class="numbers__text">
+      <h2 class="t-display-l">10 YEARS<br>150 PROJECTS<br>100 SERVICES</h2>
+      <p class="t-body-l c-sub">6년간 디자이너로 함께한 프로젝트 150건 이상,<br class="pc-only"> 4년간 기획자로 함께한 서비스 100건 이상</p>
+      <p class="t-title">함께 일한 브랜드·회사</p>
+    </div>
+    <div class="clients marquee" data-marquee data-marquee-speed="40">
+      <div class="marquee__track"><ul class="marquee__group clients__list" id="clients"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 일하는 방식 (고정된 채 스크롤하면 4단계 전환) ============ -->
+<section class="process" id="process" data-process>
+  <div class="process__pin">
+    <div class="process__scene">
+      <div class="wide process__inner">
+        <h2 class="section-head__title process__title reveal-skip">This is<br>how <span class="c-accent">I work.</span></h2>
+        <span class="process__line" aria-hidden="true"><span class="process__line-fill"></span></span>
+        <div class="process__row">
+          <div class="process__window" aria-hidden="true">
+            <div class="process__bar"><i></i><i></i><i></i></div>
+            <div class="process__screens">
+              <!-- 1 기획: 예약 플로우차트 -->
+              <div class="process__screen is-active" data-step="0">
+                <div class="process__stage"><div class="mk mk-s1">
+<svg class="s1" viewBox="0 0 760 428" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard Variable, Pretendard, -apple-system, sans-serif">
+<rect class="s1-box" style="--d:0.10s" x="40" y="70" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:0.40s" x="110.0" y="96.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">기기 QR 인식</text>
+<path class="s1-line" style="--d:0.55s;--dur:0.30s" pathLength="1" d="M182 96 H216" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:0.80s" d="M209 91 L216 96 L209 101" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:0.80s" x="220" y="70" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:1.10s" x="290.0" y="96.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">예약신청 로그인</text>
+<path class="s1-line" style="--d:1.25s;--dur:0.30s" pathLength="1" d="M362 96 H396" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:1.50s" d="M389 91 L396 96 L389 101" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:1.50s" x="400" y="70" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:1.80s" x="470.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">예약신청 화면</text>
+<text class="s1-text" style="--d:1.85s" x="470.0" y="107.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#6b6b6b">기기명 · 시간 · 내용 입력</text>
+<path class="s1-line" style="--d:1.95s;--dur:0.20s" pathLength="1" d="M470 124 V146" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:2.10s" d="M465 139 L470 146 L475 139" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-boxd" style="--d:2.10s" x="400" y="150" width="140" height="44" rx="8" fill="#F4F4F6" stroke="#9a9aa3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="s1-text" style="--d:2.40s" x="470.0" y="172.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3d3d45">예약현황 보기</text>
+<path class="s1-line" style="--d:2.10s;--dur:0.30s" pathLength="1" d="M542 96 H576" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:2.35s" d="M569 91 L576 96 L569 101" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:2.35s" x="580" y="70" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:2.65s" x="650.0" y="88.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">신청하기</text>
+<text class="s1-text" style="--d:2.70s" x="650.0" y="107.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#6b6b6b">사용시간 확인 팝업</text>
+<path class="s1-line" style="--d:2.80s;--dur:0.80s" pathLength="1" d="M650 124 V226 H110 V270" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:3.55s" d="M105 263 L110 270 L115 263" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:3.55s" x="40" y="274" width="140" height="52" rx="8" fill="#EEE6FF" stroke="#874FFF" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:3.85s" x="110.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#3b1f8c">사용부서 지정 사용자?</text>
+<path class="s1-line" style="--d:4.00s;--dur:0.30s" pathLength="1" d="M182 300 H200 V270 H216" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:4.25s" d="M209 265 L216 270 L209 275" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-line" style="--d:4.00s;--dur:0.30s" pathLength="1" d="M200 300 V342 H216" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:4.25s" d="M209 337 L216 342 L209 347" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:4.25s" x="220" y="244" width="140" height="52" rx="8" fill="#DDF6F3" stroke="#369E94" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:4.55s" x="290.0" y="262.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#0f4f49">사용신청</text>
+<text class="s1-text" style="--d:4.60s" x="290.0" y="281.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2a7d75">예 · 바로 사용</text>
+<rect class="s1-box" style="--d:4.35s" x="220" y="316" width="140" height="52" rx="8" fill="#DDF6F3" stroke="#369E94" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:4.65s" x="290.0" y="334.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#0f4f49">예약신청</text>
+<text class="s1-text" style="--d:4.70s" x="290.0" y="353.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2a7d75">아니오 · 승인 후 사용</text>
+<path class="s1-line" style="--d:4.75s;--dur:0.30s" pathLength="1" d="M362 270 H380 V306 H396" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:5.00s" d="M389 301 L396 306 L389 311" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-line" style="--d:4.75s;--dur:0.25s" pathLength="1" d="M362 342 H380 V306" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:5.00s" x="400" y="280" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:5.30s" x="470.0" y="298.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">신청 완료 팝업</text>
+<text class="s1-text" style="--d:5.35s" x="470.0" y="317.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#6b6b6b">확인 · 신청내역 보기</text>
+<path class="s1-line" style="--d:5.45s;--dur:0.30s" pathLength="1" d="M542 306 H576" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s1-text" style="--d:5.70s" d="M569 301 L576 306 L569 311" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect class="s1-box" style="--d:5.70s" x="580" y="280" width="140" height="52" rx="8" fill="#fff" stroke="#757575" stroke-width="1.5" pathLength="1"/>
+<text class="s1-text" style="--d:6.00s" x="650.0" y="298.0" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1e1e1e">신청내역</text>
+<text class="s1-text" style="--d:6.05s" x="650.0" y="317.0" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#6b6b6b">취소 · 사용종료 처리</text>
+</svg>
+                </div></div>
+              </div>
+              <!-- 2 디자인: 와이어프레임 → 디자인 화면 -->
+              <div class="process__screen" data-step="1">
+                <div class="process__stage"><div class="mk mk-ui">
+                  <div class="screen s2" style="left:109px;--i:0"><img class="s2-wf" src="images/process/step2_1_1.jpg" alt="" decoding="async"><img class="s2-ui" src="images/process/step2_2_1.jpg" alt="" decoding="async"></div>
+                  <div class="screen s2" style="left:295px;--i:1"><img class="s2-wf" src="images/process/step2_1_2.jpg" alt="" decoding="async"><img class="s2-ui" src="images/process/step2_2_2.jpg" alt="" decoding="async"></div>
+                  <div class="screen s2" style="left:481px;--i:2"><img class="s2-wf" src="images/process/step2_1_3.jpg" alt="" decoding="async"><img class="s2-ui" src="images/process/step2_2_3.jpg" alt="" decoding="async"></div>
+                </div></div>
+              </div>
+              <!-- 3 개발: 코드 에디터 + 화면 스크롤 -->
+              <div class="process__screen" data-step="2">
+                <div class="process__stage"><div class="mk">
+                  <div class="mk-code mk-code--ide"><div class="ide-bar"><i></i><i></i><i></i><span class="ide-tab">reservation.screen.js</span></div><div class="ide-body"><span style="--i:0"><em>1</em><b class="c-cm">// 화면정의서 → 개발 전달</b></span><span style="--i:1"><em>2</em><b class="c-key">screen</b><b class="c-pn">:</b> <b class="c-str">"예약 신청"</b><b class="c-pn">,</b></span><span style="--i:2"><em>3</em><b class="c-key">fields</b><b class="c-pn">:</b> <b class="c-pn">[</b></span><span style="--i:3"><em>4</em>  <b class="c-str">"기기명(QR 인식 시 자동)"</b><b class="c-pn">,</b></span><span style="--i:4"><em>5</em>  <b class="c-str">"예약현황 캘린더(주간)"</b><b class="c-pn">,</b></span><span style="--i:5"><em>6</em>  <b class="c-str">"사용 시작·종료 시간"</b><b class="c-pn">,</b> <b class="c-str">"사용 내용"</b><b class="c-pn">,</b></span><span style="--i:6"><em>7</em><b class="c-pn">]</b><b class="c-pn">,</b></span><span style="--i:7"><em>8</em><b class="c-key">rules</b><b class="c-pn">:</b> <b class="c-pn">{</b></span><span style="--i:8"><em>9</em>  <b class="c-key">사용부서</b><b class="c-pn">:</b> <b class="c-str">"바로 사용신청"</b><b class="c-pn">,</b></span><span style="--i:9"><em>10</em>  <b class="c-key">그외부서</b><b class="c-pn">:</b> <b class="c-str">"관리담당자 승인 후 사용"</b><b class="c-pn">,</b></span><span style="--i:10"><em>11</em>  <b class="c-key">신청전</b><b class="c-pn">:</b> <b class="c-str">"사용시간 확인 팝업"</b><b class="c-pn">,</b></span><span style="--i:11"><em>12</em>  <b class="c-key">신청후</b><b class="c-pn">:</b> <b class="c-str">"신청내역으로 이동"</b><b class="c-pn">,</b></span><span style="--i:12"><em>13</em><b class="c-pn">}</b></span><span class="ide-caret" style="--i:13"><em>14</em><u></u></span></div></div>
+                  <div class="mk-preview mk-preview--img"><img src="images/process/step3.jpg" alt="" decoding="async"></div>
+                </div></div>
+              </div>
+              <!-- 4 QA: 테스트 시나리오 시트 -->
+              <div class="process__screen" data-step="3">
+                <div class="process__stage"><div class="mk mk-qa" data-qa>
+                  <div class="qa-sheet">
+                    <div class="qa-fx"><span class="qa-ref">F2</span><i>fx</i><span class="qa-fx-val"></span></div>
+                    <table class="qa-table">
+                      <colgroup><col style="width:26px"><col style="width:40px"><col style="width:74px"><col style="width:132px"><col><col style="width:104px"></colgroup>
+                      <thead><tr class="qa-cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+                      <tr class="qa-head"><td class="qa-rn">1</td><td>순번</td><td>화면</td><td>테스트 시나리오</td><td>내용</td><td>상태</td></tr></thead>
+                      <tbody><tr style="--i:0"><td class="qa-rn">2</td><td class="qa-c">1</td><td>QR 인식</td><td><b>QR로 예약신청 진입</b></td><td class="qa-desc">기기 QR 스캔 → 로그인 후 기기명이 자동으로 표시되는지 확인</td><td class="qa-st" data-target="Resolved"><span class="qa-chip"></span></td></tr><tr style="--i:1"><td class="qa-rn">3</td><td class="qa-c">2</td><td>로그인</td><td><b>사번 로그인</b></td><td class="qa-desc">비밀번호 오류 시 안내 문구 노출, 정상 입력 시 예약신청 화면으로 이동</td><td class="qa-st" data-target="Resolved"><span class="qa-chip"></span></td></tr><tr style="--i:2"><td class="qa-rn">4</td><td class="qa-c">3</td><td>예약신청</td><td><b>예약현황 캘린더</b></td><td class="qa-desc">사용불가 시간이 회색으로 표시되고 선택되지 않는지 확인</td><td class="qa-st" data-target="Reopen"><span class="qa-chip"></span></td></tr><tr style="--i:3"><td class="qa-rn">5</td><td class="qa-c">4</td><td>예약신청</td><td><b>사용부서 바로 신청</b></td><td class="qa-desc">사용부서 사용자는 승인 없이 사용신청이 완료되는지 확인</td><td class="qa-st" data-target="Resolved"><span class="qa-chip"></span></td></tr><tr style="--i:4"><td class="qa-rn">6</td><td class="qa-c">5</td><td>신청내역</td><td><b>취소 · 사용종료</b></td><td class="qa-desc">신청내역에서 취소/사용종료 시 상태가 바로 바뀌는지 확인</td><td class="qa-st" data-target="In progress"><span class="qa-chip"></span></td></tr></tbody>
+                    </table>
+                    <ul class="qa-menu" aria-hidden="true"><li data-v="Open">Open</li><li data-v="In progress">In progress</li><li data-v="Resolved">Resolved</li><li data-v="Reopen">Reopen</li><li data-v="Closed">Closed</li><li data-v="Won't fix">Won't fix</li><li data-v="Pending">Pending</li><li class="qa-menu-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></li></ul>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <div class="process__content">
+            <div class="process__steps" role="tablist" aria-label="작업 단계">
+              <button class="chip chip--step is-active" role="tab" aria-selected="true">기획</button>
+              <button class="chip chip--step" role="tab" aria-selected="false">디자인</button>
+              <button class="chip chip--step" role="tab" aria-selected="false">개발</button>
+              <button class="chip chip--step" role="tab" aria-selected="false">QA</button>
+            </div>
+            <div class="process__texts">
+              <div class="process__text is-active"><p class="process__label">요구사항 정리 · 플로우차트 · 정책 문서</p><p class="process__desc">흩어진 요구사항을 정리해 흐름부터 그리고,<br>정책까지 정해 화면의 기준을 세웁니다.</p></div>
+              <div class="process__text"><p class="process__label">와이어프레임 · 컴포넌트 · UI 디자인</p><p class="process__desc">뼈대 화면 위에 공통 요소를 체계화하고,<br>확장을 생각한 UI로 완성도를 높입니다.</p></div>
+              <div class="process__text"><p class="process__label">퍼블리싱 · 디자인 리뷰</p><p class="process__desc">개발자와 같은 문서를 보며 구현을 함께 챙기고,<br>의도한 화면이 그대로 나오도록 리뷰합니다.</p></div>
+              <div class="process__text"><p class="process__label">테스트 · 개선 · 결과물</p><p class="process__desc">시나리오대로 하나씩 검증해 고칠 곳을 찾고,<br>다음 개선의 기준이 되는 결과물을 남깁니다.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 서비스 카드 ============ -->
+<section class="services">
+  <div class="services__bg" aria-hidden="true"></div>
+  <div class="wide services__inner">
+    <div class="section-head section-head--left">
+      <h2 class="section-head__title">기획이 되는 디자이너</h2>
+      <p class="section-head__desc">기획과 디자인을 나누지 않고 하나의 흐름으로 끝까지 이어갑니다.<br class="pc-only"> 개발 환경과 제약을 이해하고, 소통하며 협업해 일을 진행합니다.</p>
+    </div>
+    <div class="services__slider">
+      <ul class="services__list">
+        <li class="service-card">
+          <div class="service-card__head"><h3 class="service-card__title">기획</h3><span class="chip chip--status">PLAN</span></div>
+          <p class="service-card__desc">요구사항을 듣는 데서 그치지 않고, 비즈니스 목표에 맞춰 꼭 필요한 기능과 범위를 먼저 정의합니다.</p>
+          <ul class="service-card__items"><li>비즈니스 모델 및 요구사항 분석</li><li>기능정의서 작성</li><li>정책 · 기획 문서 작성</li></ul>
+        </li>
+        <li class="service-card">
+          <div class="service-card__head"><h3 class="service-card__title">UX 설계</h3><span class="chip chip--status">UX · FLOW</span></div>
+          <p class="service-card__desc">서비스 구조와 화면 흐름을 설계하고, 개발이 바로 이어질 수 있게 화면마다 명확히 기술합니다.</p>
+          <ul class="service-card__items"><li>서비스 · 화면 플로우 설계</li><li>와이어프레임</li><li>화면 디스크립션 작성</li></ul>
+        </li>
+        <li class="service-card">
+          <div class="service-card__head"><h3 class="service-card__title">UI 디자인</h3><span class="chip chip--status">UI · PROTO</span></div>
+          <p class="service-card__desc">설계한 구조 위에 브랜드 톤을 입히고, 프로토타입으로 실제처럼 검증합니다.</p>
+          <ul class="service-card__items"><li>디자인 가이드 정립</li><li>컨셉 · 전체 화면 디자인</li><li>인터랙션 프로토타입</li></ul>
+        </li>
+        <li class="service-card">
+          <div class="service-card__head"><h3 class="service-card__title">QA · 리뷰</h3><span class="chip chip--status">QA · REVIEW</span></div>
+          <p class="service-card__desc">결과물의 품질을 끝까지 점검하고, 정리한 산출물을 다음 디벨롭의 기준으로 남깁니다.</p>
+          <ul class="service-card__items"><li>기획 · 디자인 리뷰</li><li>QA 및 이슈 관리</li><li>산출물 정리 · 보관</li></ul>
+        </li>
+      </ul>
+      <div class="slider-nav" data-nav-for="services">
+        <div class="slider-nav__pos"><span class="slider-nav__count">01 / 04</span><span class="slider-nav__track"><span class="slider-nav__bar"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 대표 프로젝트 (내용은 data.js FEATURED) ============ -->
+<section class="projects" id="projects" data-projects>
+  <div class="projects__pin">
+    <div class="wide projects__inner">
+      <div class="projects__head">
+        <div class="section-head section-head--left">
+          <h2 class="section-head__title">Featured <span class="c-accent">Pr</span>ojects</h2>
+          <p class="section-head__desc">설계서부터 직접 기획·디자인한 서비스 중 몇 가지를 골랐습니다.<br class="pc-only"> 공개가 어려운 작업은 프로젝트명과 기능명을 바꿔 소개합니다.</p>
+        </div>
+      </div>
+      <div class="projects__slider">
+        <div class="projects__viewport"><div class="projects__track" id="featured"></div></div>
+        <div class="slider-nav" data-nav-for="projects">
+          <div class="slider-nav__pos"><span class="slider-nav__count">01 / 01</span><span class="slider-nav__track"><span class="slider-nav__bar"></span></span></div>
+          <div class="slider-nav__arrows">
+            <button class="btn btn--icon" data-dir="-1" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="btn btn--icon" data-dir="1" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 작업 목록 (내용은 data.js PROJECTS) ============ -->
+<section class="works" id="portfolio">
+  <div class="wide works__inner">
+    <ul class="works__list" id="works"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 푸터 ============ -->
+<footer class="footer" id="contact">
+  <div class="wide footer__inner">
+    <div class="footer__info">
+      <div class="footer__brand">
+        <a class="logo" href="#top">WONJEONG</a>
+        <p class="footer__intro">AI 활용·사람과 협업·소통 잘하는 UI/UX 디자이너 | 웹에이전시·SI 개발회사 10년</p>
+        <div class="footer__docs">
+          <button class="footer__doc-btn" type="button" data-doc="intro">자기소개서</button>
+          <button class="footer__doc-btn" type="button" data-doc="career">경력기술서</button>
+        </div>
+      </div>
+      <div class="footer__side">
+        <p class="footer__contact-title">CONTACT.</p>
+        <p class="footer__hours">MON – FRI&nbsp;&nbsp;09:00 – 22:00</p>
+        <dl class="footer__contacts">
+          <div class="contact-row"><dt class="contact-row__label">EMAIL</dt><dd class="contact-row__value" data-site="email">dnjswjd0502@naver.com</dd></div>
+          <div class="contact-row"><dt class="contact-row__label">TEL</dt><dd class="contact-row__value">채용 사이트에 등록된 이력서의 연락처로 확인 부탁드립니다.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 WONJEONG PORTFOLIO</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 맨 위로 가기 -->
+<button class="to-top" type="button" aria-label="맨 위로 가기" data-to-top>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="data.js?v=20261217053757"></script>
+<script src="docs.js?v=20261217053120"></script>
+<script>
+/* =====================================================================
+   물방울 색 — 0~1 사이 RGB
+   ===================================================================== */
+const BUBBLE = {
+  deep: [0.012, 0.02, 0.08], main: [0.07, 0.22, 0.95], sub: [0.42, 0.20, 0.82],
+  rim: [[0.10, 0.30, 0.95], [0.40, 0.78, 0.98], [0.80, 0.36, 0.75]],
+  wobble: 1.0,
+  // 라이트 모드일 때 물방울 몸통 색 (밝게 해서 위의 검은 글자가 잘 읽히도록)
+  light: { deep: [0.50, 0.56, 0.95], main: [0.25, 0.40, 1.0], sub: [0.60, 0.42, 1.0] }
+};
+
+/* ================= 이하 동작 코드 ================= */
+(function () {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const desk = matchMedia('(min-width: 1024px)');
+  const ok = () => !reduce.matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const header = $('[data-site-header]');
+  const headerH = () => header.offsetHeight;
+
+  /* ---------- 빈 링크(#) 무시 ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+
+  /* ---------- 내용 채우기 ---------- */
+  $('#clients').innerHTML = SITE.clients.map(c =>
+    `<li class="clients__logo"><img src="${esc(c.img)}" alt="${esc(c.name)}" style="--h:${c.h || 40}px" decoding="async"></li>`).join('');
+
+  $('#featured').innerHTML = FEATURED.map(p => workCardHTML(p, true)).join('');
+  $('#works').innerHTML = PROJECTS.map(p => `<li>${workCardHTML(p, false)}</li>`).join('');
+
+  /* ---------- 이메일 (data.js SITE) ---------- */
+  $$('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site]; if (el.dataset.site === 'email' && el.tagName === 'A') el.href = 'mailto:' + SITE.email; });
+
+  /* ---------- 헤더 ---------- */
+  const onHeader = () => header.classList.toggle('is-scrolled', scrollY > 4);
+  addEventListener('scroll', onHeader, { passive: true }); onHeader();
+  /* ---------- 부드러운 스크롤 · 맨 위로 버튼 ---------- */
+  (function () {
+    const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href') === '#') return;
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: smooth(), block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+    const top = document.querySelector('[data-to-top]');
+    const proj = document.querySelector('.projects');   // 대표 작업 화살표와 겹치지 않게, 그 섹션이 화면을 채우는 동안은 숨김
+    const show = () => {
+      const r = proj ? proj.getBoundingClientRect() : null;
+      const overProjects = r && r.top < innerHeight * .5 && r.bottom > innerHeight * .6;
+      top.classList.toggle('is-show', scrollY > innerHeight && !overProjects);
+    };
+    addEventListener('scroll', show, { passive: true }); show();
+    top.addEventListener('click', () => scrollTo({ top: 0, behavior: smooth() }));
+  })();
+
+  /* ---------- 다크/라이트 전환 버튼 ---------- */
+  (function () {
+    const btn = document.querySelector('[data-theme-toggle]');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const sync = () => {
+      const light = document.documentElement.dataset.theme === 'light';
+      btn.setAttribute('aria-pressed', light);
+      btn.setAttribute('aria-label', light ? '다크 모드로 바꾸기' : '라이트 모드로 바꾸기');
+      if (meta) meta.content = light ? '#ffffff' : '#000000';
+    };
+    btn.addEventListener('click', () => {
+      const light = document.documentElement.dataset.theme !== 'light';
+      if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+
+  /* ---------- 로고 띠: 복제해 무한 반복 ---------- */
+  $$('[data-marquee]').forEach(m => {
+    const track = $('.marquee__track', m), group = $('.marquee__group', track);
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    $$('img', clone).forEach(i => i.alt = '');
+    track.append(clone);
+    const speed = parseFloat(m.dataset.marqueeSpeed) || 40;
+    const setDur = () => m.style.setProperty('--marquee-dur', Math.max(20, group.scrollWidth / speed).toFixed(1) + 's');
+    setDur(); document.fonts?.ready.then(setDur);
+    m.classList.add('is-ready');
+  });
+
+
+    /* =====================================================================
+     스크롤 연출 — 측정(measure)과 그리기(update)를 한 프레임에 모아서
+     ===================================================================== */
+  const tasks = [];
+  let ticking = false;
+  const run = () => { ticking = false; tasks.forEach(t => t.update()); };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  const measureAll = () => { tasks.forEach(t => t.measure()); request(); };
+  addEventListener('scroll', request, { passive: true });
+  let lastW = innerWidth, lastH = innerHeight, rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;   // 모바일 주소창 접힘은 무시
+      lastW = innerWidth; lastH = innerHeight; measureAll();
+    }, 120);
+  });
+
+  /* ---------- 02 소개: 배경 그림 펼치기 ---------- */
+  (function () {
+    const stage = $('[data-intro-stage]'); if (!stage) return;
+    const bg = $('.intro__bg', stage);
+    tasks.push({
+      measure() {},
+      update() {
+        const W = stage.clientWidth, H = stage.clientHeight;
+        const d = desk.matches;
+        const w0 = Math.min(d ? 260 : 180, W * .5), h0 = Math.min(d ? 618 : 428, H * .8);
+        let p = 1;
+        if (ok()) {
+          const r = stage.getBoundingClientRect();
+          p = ease(clamp((innerHeight - r.top) / (innerHeight * 1.1), 0, 1));
+        }
+        bg.style.left = lerp((W - w0) / 2, 0, p) + 'px';
+        bg.style.top = lerp((H - h0) / 2, 0, p) + 'px';
+        bg.style.width = lerp(w0, W, p) + 'px';
+        bg.style.height = lerp(h0, H, p) + 'px';
+        stage.style.setProperty('--p', p.toFixed(3));
+      }
+    });
+  })();
+
+  /* ---------- 04 일하는 방식: 스크롤로 단계 전환 ---------- */
+  (function () {
+    const sec = $('[data-process]'), pin = $('.process__pin', sec), scene = $('.process__scene', sec);
+    const inner = $('.process__inner', sec), line = $('.process__line', sec);
+    const screens = $$('.process__screen', sec), texts = $$('.process__text', sec), chips = $$('.process__steps .chip', sec);
+    const wrap = $('.process__screens', sec);
+    const N = chips.length;
+    let cur = -1, stepLen = 0, top = 0, pinned = false, loop;
+
+    const play = i => {
+      const s = screens[i]; if (!s) return;
+      s.classList.remove('is-play'); void s.offsetWidth; s.classList.add('is-play');
+      if (window.qaPlay && s.matches('[data-step="3"]')) window.qaPlay(s);   // 4단계 테스트 시트 연출
+      clearTimeout(loop);
+      if (ok()) loop = setTimeout(() => play(i), 9000);   // 장면 되풀이
+    };
+    const setStep = i => {
+      if (i === cur) return; cur = i;
+      screens.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      texts.forEach((t, k) => t.classList.toggle('is-active', k === i));
+      chips.forEach((c, k) => { c.classList.toggle('is-active', k === i); c.setAttribute('aria-selected', k === i); });
+      play(i);
+    };
+    // 창 폭에 맞춰 760×428 무대를 줄임
+    new ResizeObserver(() => wrap.style.setProperty('--stage-k', wrap.clientWidth / 760)).observe(wrap);
+    // 화면에 처음 들어올 때 재생 시작
+    new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { play(Math.max(cur, 0)); io.disconnect(); } }, { threshold: .3 }).observe(wrap);
+
+    chips.forEach((c, k) => c.addEventListener('click', () => {
+      if (pinned) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - (parseFloat(sec.style.getPropertyValue('--process-top')) || top) + k * stepLen + stepLen * .3, behavior: 'smooth' });
+      else setStep(k);
+    }));
+    setStep(0);
+
+    tasks.push({
+      measure() {
+        sec.classList.remove('is-motion');
+        top = headerH();
+        const avail = innerHeight - top;
+        const cs = getComputedStyle(inner);
+        const contentH = inner.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        pinned = ok() && avail >= contentH;
+        sec.classList.toggle('is-motion', pinned);
+        if (!pinned) return;
+        stepLen = Math.round(avail * .6);
+        const sceneH = scene.offsetHeight;
+        // 아래 끝이 화면 아래에 닿을 때 고정 (화면이 낮으면 내용 위 끝을 머리말 바로 아래로)
+        const st = Math.max(innerHeight - sceneH, top - parseFloat(cs.paddingTop));
+        sec.style.setProperty('--process-top', st + 'px');
+        sec.style.setProperty('--process-pin-h', (sceneH + stepLen * (N - 1) + stepLen * .5) + 'px');
+      },
+      update() {
+        const r = pin.getBoundingClientRect();
+        // 연결선: 섹션이 아래에서 들어오는 동안 위→아래로 그려짐
+        if (ok()) line.style.setProperty('--line-p', clamp((innerHeight - line.getBoundingClientRect().top) / (innerHeight * .35), 0, 1).toFixed(3));
+        if (!pinned) return;
+        const st = parseFloat(sec.style.getPropertyValue('--process-top')) || top;
+        const passed = st - r.top;
+        setStep(clamp(Math.floor(passed / stepLen + .0001), 0, N - 1));
+      }
+    });
+  })();
+
+  /* ---------- 05 서비스 (모바일): 밀어 넘길 때 위치 표시 ---------- */
+  (function () {
+    const list = $('.services__list'), nav = $('[data-nav-for="services"]');
+    const n = list.children.length;
+    const set = () => {
+      const i = clamp(Math.round(list.scrollLeft / (list.children[0].offsetWidth + 16)), 0, n - 1);
+      $('.slider-nav__count', nav).textContent = `${pad(i + 1)} / ${pad(n)}`;
+      $('.slider-nav__bar', nav).style.width = ((i + 1) / n * 100) + '%';
+    };
+    list.addEventListener('scroll', set, { passive: true }); set();
+  })();
+
+  /* ---------- 06 대표 프로젝트: 세로 스크롤 → 가로 이동 ---------- */
+  (function () {
+    const sec = $('[data-projects]'), pin = $('.projects__pin', sec), inner = $('.projects__inner', sec);
+    const viewport = $('.projects__viewport', sec), track = $('.projects__track', sec);
+    const cards = [...track.children], n = cards.length, nav = $('[data-nav-for="projects"]', sec);
+    const [prev, next] = $$('.slider-nav__arrows .btn', sec);
+    let travel = 0, top = 0, motion = false, idx = 0;
+
+    const stops = () => cards.map(c => Math.min(c.offsetLeft, travel));
+    const showIdx = i => {
+      idx = i;
+      $('.slider-nav__count', nav).textContent = `${pad(i + 1)} / ${pad(n)}`;
+      $('.slider-nav__bar', nav).style.width = ((i + 1) / n * 100) + '%';
+      prev.disabled = i === 0; next.disabled = i >= n - 1;
+    };
+    const nearest = x => { const s = stops(); let b = 0; s.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(s[b] - x)) b = i; }); return b; };
+
+    prev.addEventListener('click', () => go(idx - 1));
+    next.addEventListener('click', () => go(idx + 1));
+    function go(i) {
+      i = clamp(i, 0, n - 1);
+      if (motion) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - parseFloat(sec.style.getPropertyValue('--projects-top')) + stops()[i], behavior: 'smooth' });
+      else viewport.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    viewport.addEventListener('scroll', () => { if (!motion) showIdx(nearest(viewport.scrollLeft)); }, { passive: true });
+
+    tasks.push({
+      measure() {
+        sec.classList.remove('is-motion', 'is-fit');
+        sec.style.removeProperty('--projects-thumb-h');
+        track.style.transform = '';
+        top = headerH();
+        const avail = innerHeight - top;
+        travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const cs = getComputedStyle(inner);
+        const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+        const contentH = inner.offsetHeight - pt - pb;
+        const slider = $('.projects__slider', sec);
+        motion = ok() && desk.matches && travel > 0;
+        if (motion && contentH > avail - 80) {
+          // 제목까지는 안 들어가면 카드 줄만 화면에 남기고, 그래도 크면 썸네일 높이를 줄여 맞춘다
+          const thumb = $('.thumb', track);
+          const sliderH = slider.offsetHeight;
+          if (sliderH > avail - 80) {
+            const th = Math.max(340, thumb.offsetHeight - (sliderH - (avail - 80)));
+            sec.classList.add('is-fit'); sec.style.setProperty('--projects-thumb-h', th + 'px');
+          }
+        }
+        sec.classList.toggle('is-motion', motion);
+        if (!motion) { showIdx(nearest(viewport.scrollLeft)); return; }
+        const sceneH = inner.offsetHeight;
+        const sliderTop = slider.offsetTop;
+        let st;
+        if (sceneH - pt - pb <= avail - 80) st = Math.max(innerHeight - sceneH, top - pt);                       // 다 들어가면 아래 끝을 화면 아래에
+        else st = top + (avail - slider.offsetHeight) / 2 - sliderTop;                           // 아니면 카드 줄을 가운데에 (제목은 위로 지나감)
+        sec.style.setProperty('--projects-top', st + 'px');
+        sec.style.setProperty('--projects-pin-h', (sceneH + travel) + 'px');
+      },
+      update() {
+        if (!motion) return;
+        const st = parseFloat(sec.style.getPropertyValue('--projects-top'));
+        const x = clamp(st - pin.getBoundingClientRect().top, 0, travel);
+        track.style.transform = `translate3d(${-x}px,0,0)`;
+        showIdx(nearest(x));
+      }
+    });
+  })();
+
+  /* ---------- 스크롤 등장 (묶음 안에서 0.08초씩 차례로) ---------- */
+  if (ok() && 'IntersectionObserver' in window) {
+    const groups = [
+      ['.intro__lead', ':scope > *'], ['.intro__about .section-head', ':scope > *'], ['.intro__facts', ':scope > .fact'],
+      ['.numbers .v-line', null], ['.numbers__text', ':scope > *'], ['.clients', null],
+      ['.services .section-head', ':scope > *'], ['.services__slider', '.service-card'],
+      ['.projects__head', '.section-head > *, :scope > .btn'],
+      ['.works__list > li', null],
+    ];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        (en.target.__items || [en.target]).forEach((el, i) => {
+          el.style.setProperty('--reveal-delay', (i * .08) + 's');
+          el.classList.add('is-in');
+          el.addEventListener('transitionend', function done() { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--reveal-delay'); el.removeEventListener('transitionend', done); });
+        });
+      });
+    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    groups.forEach(([box, sel]) => $$(box).forEach(b => {
+      const items = sel ? $$(sel, b) : [b];
+      items.forEach(el => el.classList.add('reveal'));
+      b.__items = items; io.observe(b);
+    }));
+  }
+
+  measureAll();
+  document.fonts?.ready.then(measureAll);
+  addEventListener('load', measureAll);
+
+  /* =====================================================================
+     01 히어로 — 글자 쪼개기 · 외곽선 겹침층 · 마우스 깊이감
+     ===================================================================== */
+  const title = $('.hero__title'), hero = $('.hero'), lines = $$('.hero__line', title);
+  if (ok()) {
+    lines.forEach((line, li) => {
+      const words = line.textContent.trim().split(/\s+/);
+      let ci = 0;
+      line.textContent = ''; line.setAttribute('aria-hidden', 'true'); line.style.setProperty('--line', li);
+      words.forEach((w, wi) => {
+        if (wi) { line.append(' '); ci++; }
+        const word = document.createElement('span'); word.className = 'hero__word';
+        [...w].forEach(ch => { const c = document.createElement('span'); c.className = 'hero__char'; c.textContent = ch; c.style.setProperty('--ci', ci++); word.append(c); });
+        line.append(word);
+      });
+    });
+    title.classList.add('is-split');
+  }
+  const back = $('.hero__line--back', title);
+  let ghost = null;
+  if (back) { ghost = document.createElement('span'); ghost.className = 'hero__ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.textContent = back.textContent; back.after(ghost); }
+  if (ok()) {
+    const depth = lines.map((l, i) => l.classList.contains('hero__line--back') ? .45 : (i === lines.length - 1 ? .8 : 1));
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const frame = () => {
+      raf = 0; x += (tx - x) * .08; y += (ty - y) * .08;
+      lines.forEach((l, i) => l.style.transform = `translate3d(${(-x * 26 * depth[i]).toFixed(2)}px,${(-y * 14 * depth[i]).toFixed(2)}px,0)`);
+      if (ghost && back) ghost.style.transform = back.style.transform;
+      if (Math.abs(tx - x) > .001 || Math.abs(ty - y) > .001) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); ty = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); kick();
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+  }
+
+  /* ---------- 01 히어로 물방울 (WebGL) ---------- */
+  const FS = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uTurn; uniform vec2 uLook;
+uniform vec3 uDeep, uMain, uSub, uR0, uR1, uR2; uniform float uWobble;
+mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+vec3 toBody(vec3 p){ p.xz = rot(uTurn.x) * p.xz; p.yz = rot(uTurn.y) * p.yz; return p; }
+float surface(vec3 p){
+  p = toBody(p);
+  float t = uTime * 0.55;
+  float big  = sin(p.x * 3.6 + t) * sin(p.y * 3.1 - t * 0.85) * sin(p.z * 3.9 + t * 0.6);
+  float mid  = sin(p.x * 6.5 - p.z * 2.5 + t * 1.1) * sin(p.y * 5.5 + p.z * 3.0 - t * 0.7);
+  float tiny = sin(p.x * 12.0 + t * 1.4) * sin(p.y * 10.0 - t) * sin(p.z * 11.0 + t * 0.8);
+  return length(p) - 1.18 - uWobble * (0.1 * big + 0.03 * mid + 0.01 * tiny);
+}
+vec3 normalOf(vec3 p){
+  vec2 e = vec2(0.002, 0.0);
+  return normalize(vec3(surface(p + e.xyy) - surface(p - e.xyy), surface(p + e.yxy) - surface(p - e.yxy), surface(p + e.yyx) - surface(p - e.yyx)));
+}
+vec3 rainbow(float x){
+  x = fract(x) * 3.0;
+  if (x < 1.0) return mix(uR0, uR1, smoothstep(0.0, 1.0, x));
+  if (x < 2.0) return mix(uR1, uR2, smoothstep(1.0, 2.0, x));
+  return mix(uR2, uR0, smoothstep(2.0, 3.0, x));
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+  vec3 ro = vec3(-uLook * 0.3, 4.0);
+  vec3 rd = normalize(vec3(uv * 3.6, -4.0));
+  float d = 0.0; vec3 p = ro; bool hit = false;
+  for (int i = 0; i < 100; i++) { p = ro + rd * d; float s = surface(p); if (s < 0.0015) { hit = true; break; } d += s * 0.65; if (d > 7.0) break; }
+  if (!hit) { gl_FragColor = vec4(0.0); return; }
+  vec3 n = normalOf(p);
+  float face = clamp(dot(n, -rd), 0.0, 1.0);
+  float rim = pow(1.0 - face, 1.2);
+  vec3 b = toBody(p);
+  float t = uTime * 0.12;
+  float swirl = sin(b.y * 4.5 + sin(b.x * 3.5 + t * 3.0) + t * 2.0) + 0.5 * sin(b.z * 9.0 - b.x * 5.0 + t * 2.2);
+  float mixAmt = smoothstep(0.2, 1.0, 0.5 + 0.5 * sin(swirl * 1.6 + b.x * 2.0));
+  vec3 col = uDeep + mix(uMain, uSub, mixAmt * 0.75) * (0.08 + 1.3 * rim) * smoothstep(-0.5, 1.2, swirl + b.y * 0.4);
+  float lower = 1.0 + 0.8 * smoothstep(0.1, -1.1, b.y);
+  col += rainbow(face * 1.1 + swirl * 0.15 + b.y * 0.2 + t) * pow(1.0 - face, 2.4) * 1.5 * lower;
+  vec3 L = normalize(vec3(-0.6, 0.8, 1.0));
+  col += vec3(0.8, 0.88, 1.0) * pow(max(dot(reflect(rd, n), L), 0.0), 40.0) * 0.8;
+  col = 1.0 - exp(-col * 1.5);
+  float a = smoothstep(0.0, 0.06, face);
+  gl_FragColor = vec4(col * a, a);
+}`;
+  (function initBubble() {
+    const box = $('[data-ripple]');
+    if (!box || !ok()) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero__bubble'; canvas.setAttribute('aria-hidden', 'true');
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+    if (!gl) return;
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const prog = gl.createProgram();
+    try {
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    } catch (e) { console.warn(e); return; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    const aLoc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n);
+    const uRes = U('uRes'), uTime = U('uTime'), uTurn = U('uTurn'), uLook = U('uLook');
+    const uDeep = U('uDeep'), uMain = U('uMain'), uSub = U('uSub');
+    let lastTheme = '';
+    const setColors = () => {   // 다크/라이트에 따라 몸통 색 바꾸기
+      const t = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      if (t === lastTheme) return; lastTheme = t;
+      const c = t === 'light' ? BUBBLE.light : BUBBLE;
+      gl.uniform3fv(uDeep, c.deep); gl.uniform3fv(uMain, c.main); gl.uniform3fv(uSub, c.sub);
+    };
+    setColors();
+    gl.uniform3fv(U('uR0'), BUBBLE.rim[0]); gl.uniform3fv(U('uR1'), BUBBLE.rim[1]); gl.uniform3fv(U('uR2'), BUBBLE.rim[2]);
+    gl.uniform1f(U('uWobble'), BUBBLE.wobble);
+    gl.clearColor(0, 0, 0, 0);
+    box.append(canvas); box.classList.add('is-gl');
+    const fit = () => { const dpr = Math.min(devicePixelRatio || 1, 1.5); canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr)); canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr)); gl.viewport(0, 0, canvas.width, canvas.height); };
+    new ResizeObserver(fit).observe(canvas); fit();
+    const TILT = [5, 12], TURN = [.25, .75];
+    let target = [0, 0], ptr = [0, 0], hoverT = 0, hover = 0, clock = 0, last = 0, raf = 0, visible = true;
+    const track = e => { const r = box.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2; target = [clamp(x, -1.5, 1.5), clamp(y, -1.5, 1.5)]; hoverT = x * x + y * y < 1.1 ? 1 : 0; };
+    const release = () => { target = [0, 0]; hoverT = 0; };
+    hero.addEventListener('pointermove', track); hero.addEventListener('pointerdown', track);
+    hero.addEventListener('pointerleave', release); hero.addEventListener('pointercancel', release);
+    hero.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') release(); });
+    const draw = now => {
+      raf = 0;
+      if (!visible || !ok()) { last = 0; return; }
+      const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
+      const k = 1 - Math.pow(.94, dt * 60);
+      ptr[0] += (target[0] - ptr[0]) * k; ptr[1] += (target[1] - ptr[1]) * k;
+      hover += (hoverT - hover) * (1 - Math.pow(.95, dt * 60));
+      clock += dt;
+      const deg = TILT[0] + (TILT[1] - TILT[0]) * hover, turn = TURN[0] + (TURN[1] - TURN[0]) * hover;
+      const px = clamp(ptr[0], -1, 1), py = clamp(ptr[1], -1, 1);
+      canvas.style.transform = `perspective(1100px) rotateX(${(py * deg).toFixed(2)}deg) rotateY(${(px * deg).toFixed(2)}deg)`;
+      setColors();
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform2f(uLook, px, Math.max(py, 0));
+      gl.uniform2f(uTurn, px * turn, -py * turn);
+      gl.uniform1f(uTime, clock);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      raf = requestAnimationFrame(draw);
+    };
+    const play = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible) play(); }).observe(canvas);
+    play();
+  })();
+})();
+</script>
+
+<script>
+/* 4단계 QA 시트: 상태 칸 차례로 선택 */
+(function () {
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const setChip = (cell, v) => { const c = cell.querySelector('.qa-chip'); c.textContent = v; c.dataset.v = v; };
+  window.qaPlay = function (scene) {
+    timers.forEach(clearTimeout); timers = [];
+    const root = scene.querySelector('[data-qa]'), sheet = root.querySelector('.qa-sheet');
+    const cells = [...root.querySelectorAll('.qa-st')], menu = root.querySelector('.qa-menu');
+    const items = [...menu.querySelectorAll('li[data-v]')], fx = root.querySelector('.qa-fx-val'), ref = root.querySelector('.qa-ref');
+    cells.forEach(c => { setChip(c, ''); c.classList.remove('is-sel'); });
+    menu.classList.remove('is-open'); fx.textContent = ''; ref.textContent = 'F2';
+    if (reduce.matches) { cells.forEach(c => setChip(c, c.dataset.target)); return; }
+    const STEP = 1150, START = 1300;
+    cells.forEach((cell, k) => {
+      const t = START + k * STEP, target = cell.dataset.target, ti = items.findIndex(li => li.dataset.v === target);
+      later(t, () => {
+        cells.forEach(c => c.classList.remove('is-sel')); cell.classList.add('is-sel');
+        ref.textContent = 'F' + (k + 2); fx.textContent = '';
+        const r = cell.getBoundingClientRect(), sr = sheet.getBoundingClientRect(), k2 = sr.width / sheet.offsetWidth || 1;
+        menu.style.left = (r.left - sr.left) / k2 + 'px';
+        const below = (r.bottom - sr.top) / k2 + 2, h = menu.offsetHeight;
+        menu.style.top = (below + h > sheet.offsetHeight ? (r.top - sr.top) / k2 - h - 2 : below) + 'px';
+        items.forEach(li => li.classList.remove('is-hover', 'is-cur'));
+        menu.classList.add('is-open');
+      });
+      for (let j = 0; j <= ti; j++) later(t + 250 + j * (450 / (ti + 1)), () => { items.forEach(li => li.classList.remove('is-hover')); items[j].classList.add('is-hover'); });
+      later(t + 800, () => { menu.classList.remove('is-open'); setChip(cell, target); fx.textContent = target; });
+    });
+    later(START + cells.length * STEP + 300, () => cells.forEach(c => c.classList.remove('is-sel')));
+  };
+})();
+</script>
+</body>
+</html>
