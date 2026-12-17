@@ -884,3 +884,15 @@ html.is-modal-open{overflow:hidden}
 .qa-menu-edit{display:flex;justify-content:flex-end;margin-top:4px;padding:6px 10px 2px!important;border-top:1px solid #e2e3e5;color:#5f6368}
 @media (prefers-reduced-motion:reduce){ .qa-table tbody tr{opacity:1} }
 .qa-menu-edit svg{position:static!important;inset:auto!important;width:13px!important;height:13px!important}
+
+/* ===== 모바일 보정 ===== */
+@media (max-width:1023px){
+  /* 상세 창: 주소창을 뺀 실제 화면 높이에 맞추고, 글 영역이 터치로 스크롤되게 */
+  .pmodal:not(.pmodal--long) .pmodal__box{max-height:92vh;max-height:92dvh}
+  .pmodal--long .pmodal__box{max-height:92vh;max-height:92dvh}
+  .pmodal:not(.pmodal--long) .pmodal__body{pointer-events:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#060b1e;padding:28px 24px calc(32px + env(safe-area-inset-bottom))}
+  html.is-modal-open,html.is-modal-open body{overscroll-behavior:none}
+  /* 서비스 카드: 블러 대신 반투명 면 + 등장 효과 없음 (스크롤 때 깜빡임 방지) */
+  .service-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,11,30,.5)}
+  .services .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
