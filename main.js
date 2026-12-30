@@ -19,7 +19,7 @@
     `<li class="clients__logo"><img src="${escHTML(c.img)}" alt="${escHTML(c.name)}" style="--h:${c.h}px" decoding="async"></li>`).join('');
 
   $('#featured').innerHTML = FEATURED.map(p => workCardHTML(p, true)).join('');
-  $('#works').innerHTML = PROJECTS.map(p => `<li>${workCardHTML(p, false)}</li>`).join('');
+  $('#works').innerHTML = [...PROJECTS, ...FEATURED.filter(p => p.inWorks)].map(p => `<li>${workCardHTML(p, false)}</li>`).join('');
 
   /* ---------- 헤더 ---------- */
   const onHeader = () => {   // 파티클 히어로에서는 제목이 헤더에 닿을 때부터 배경 표시

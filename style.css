@@ -468,8 +468,15 @@ button{font:inherit;color:inherit}
 .to-top:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 @media (max-width:1023px){ .to-top{right:16px;bottom:16px;width:46px;height:46px} }
 .work-card__badges{display:inline-flex;flex-wrap:wrap;gap:6px}
+.thumb__tags{position:absolute;top:20px;right:20px;display:flex;gap:6px}
+.chip--tag{height:30px;padding:4px 9px;font-size:15.4px;border-radius:7px;border-color:#fff;background:#fff;color:#4A3BA7}
+@media (max-width:1023px){
+  .thumb__tags{top:10px;right:10px;gap:4px}
+  .thumb__tags .chip--tag{border-radius:5px;height:22px;padding:0 7.7px;font-size:12px;line-height:20px}
+}
 .work-card--large .work-card__desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumb > img{object-fit:contain;object-position:center}
+.thumb--cover > img{object-fit:cover;object-position:center top}
 html.is-modal-open{overflow:hidden}
 
 /* ---------- 프로젝트 상세 창 ---------- */
@@ -570,6 +577,10 @@ html.is-modal-open{overflow:hidden}
   .pmodal--long .pmodal__media{border-radius:var(--radius-20) var(--radius-20) 0 0}
 }
 .pmodal--long .pmodal__body{margin-top:var(--body-h-neg,-260px)}
+.pmodal--gallery .pmodal__body{display:none}
+.pmodal--gallery .pmodal__media{overflow:hidden}
+.pmodal--gallery .pmodal__media img + img{margin-top:-1px}
+@media (min-width:1024px){ .pmodal--gallery .pmodal__box{width:min(90vw,1200px);max-width:none} }
 @keyframes gnb-blink{0%,82%,100%{opacity:1}88%{opacity:.15}94%{opacity:1}}
 .gnb__link:hover,.gnb__link:focus-visible{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){ .gnb__link{animation:none} }

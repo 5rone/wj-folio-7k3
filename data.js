@@ -44,9 +44,42 @@ const PROJECTS = [
     img: 'images/works/1_06sol.jpg', detailImg: 'images/works/1_06sol_s.jpg', bg: '#ececec' },
 ];
 
-/* 대표 프로젝트 (06) — PROJECTS 와 같은 항목 + features: [['제목', '설명'], ...] */
+/* 대표 프로젝트 (06) — PROJECTS 와 같은 항목 + features: [['제목', '설명'], ...]
+   thumb: 대표 프로젝트 카드 썸네일 (1600×1000) · img: 상세 창과 작업 목록에 쓰는 화면
+   tags: 썸네일 오른쪽 위에 붙는 라벨
+   inWorks: true 면 아래 작업 목록 (07) 끝에도 함께 보여줌
+   gallery: [['이미지', 세로 크기, '설명'], ...] 가 있으면 글 없이 이미지만 이어서 보여줌 (가로 1920 기준) */
 const FEATURED = [
-  { name: '제약회사 포털 ERP Modules', types: ['WEB', 'APP', 'ADMIN'], img: 'images/jw.jpg',
+  { name: '오늘의 집중', tags: ['AI', 'LLM'], types: ['WEB', 'ADMIN'], thumb: 'images/thumb/today.jpg',
+    desc: '사람과 프로젝트의 상태를 함께 보여주고, 놓치기 쉬운 위험신호를 먼저 알려주는 프로젝트 관리 플랫폼',
+    gallery: [
+      ['images/today/today1.jpg', 5400, '표지, 개요, 리서치'],
+      ['images/today/today2.jpg', 5702, '페르소나, 여정 지도'],
+      ['images/today/today3.jpg', 7247, '문제와 해결, 브랜드 디자인, 워크플로우, 와이어프레임'],
+      ['images/today/today4.jpg', 6195, '로그인, 실무자 화면, 업무 등록, PM 화면'],
+      ['images/today/today5.jpg', 4837, '관리자 화면, AI 분석'],
+      ['images/today/today6.jpg', 4266, '모바일 화면, 마무리'],
+    ] },
+  { name: '나도그래', tags: ['AI', 'LLM', '숏폼영상', '마케팅'], types: ['APP', 'WEB', 'ADMIN'], thumb: 'images/thumb/nado.jpg',
+    desc: '지금 느끼는 감정으로 사람과 사람을 연결하는 소셜 플랫폼',
+    gallery: [
+      ['images/nado/nado01.jpg', 1700, '표지'],
+      ['images/nado/nado02.jpg', 1240, '숏폼 성과 요약'],
+      ['images/nado/nado03.jpg', 2080, '기획 배경'],
+      ['images/nado/nado04.jpg', 1420, '이용 흐름'],
+      ['images/nado/nado05.jpg', 1880, '감정 해시태그'],
+      ['images/nado/nado06.jpg', 1620, '대화 주제'],
+      ['images/nado/nado07.jpg', 1660, '푸시 알림'],
+      ['images/nado/nado08.jpg', 1700, '주요 화면'],
+      ['images/nado/nado09.jpg', 1960, '숏폼 채널 운영'],
+      ['images/nado/nado10.jpg', 1880, '콘텐츠 전략'],
+      ['images/nado/nado11.jpg', 1800, '인기 콘텐츠 성과'],
+      ['images/nado/nado12.jpg', 1580, '영상 형식 비교'],
+      ['images/nado/nado13.jpg', 2640, '메뉴판 브랜드 콘텐츠'],
+      ['images/nado/nado14.jpg', 1240, '숏폼 운영 인사이트'],
+      ['images/nado/nado15.jpg', 1800, '마무리'],
+    ] },
+  { name: '제약회사 포털 ERP Modules', types: ['WEB', 'APP', 'ADMIN'], thumb: 'images/thumb/jw.jpg', img: 'images/jw.jpg', inWorks: true,
     desc: '세포주/조직병리 관리, 연구기기 예약·등록 관리, 연구데이터 AI 등 개별 모듈을 하나의 포털 도메인으로 묶는 통합 플랫폼',
     features: [
       ['통합 포털 홈과 모듈 접근 제어', '포털 도메인으로 로그인하면 홈에서 각 모듈로 이동할 수 있습니다. 권한이 없는 모듈은 접근 차단 알럿을 띄우고, 최고관리자가 사용자별 모듈 권한을 부여합니다.'],
@@ -55,7 +88,7 @@ const FEATURED = [
       ['예약 승인과 내 예약 현황', '관리담당자 중 한 명이라도 승인하면 예약이 확정되고, 반려 시에는 사유를 입력하도록 했습니다. 사용자는 내 예약 현황에서 신청을 취소하거나 사용을 종료할 수 있습니다.'],
       ['기기 이력관리와 운영자 권한 설정', '기기별 사용이력과 관리이력을 확인하고, 관리이력은 파일을 첨부해 등록·다운로드할 수 있습니다. 운영자는 메뉴별 읽기·쓰기 권한을 체크박스로 설정하고 엑셀로 내려받을 수 있습니다.'],
     ] },
-  { name: '선박 기계 물류 회사 ERP · 재고관리/배송앱', types: ['WEB', 'APP'], img: 'images/wy.jpg',
+  { name: '선박 기계 물류 회사 ERP · 재고관리/배송앱', types: ['WEB', 'APP'], thumb: 'images/thumb/wy.jpg', img: 'images/wy.jpg', inWorks: true,
     desc: '기초관리, 영업관리, 자재관리, 경영통계 등 기업 운영의 핵심 영역을 통합 관리하는 ERP 솔루션',
     features: [
       ['OCR 인식 및 M/L 기반 견적 작성', '다른 양식의 견적의뢰서를 OCR로 인식해 의뢰 내용을 텍스트로 추출합니다. 추출한 내역으로 기존 등록 정보를 불러오거나 가공해 견적서를 작성합니다.'],
@@ -64,7 +97,7 @@ const FEATURED = [
       ['QR 인식을 통한 재고관리', '등록된 품목의 QR 코드를 인식해 재고를 등록하거나 차감할 수 있도록 했습니다. 재고 입출 처리를 간편하게 할 수 있습니다.'],
       ['직원앱을 통한 배송·배달 현황 파악', '택배로 보낼 물품인지 직접 배송할 상품인지 구분해 담당자에게 표시합니다. 직접 배송 건은 실시간 위치추적으로 진행 상황을 확인할 수 있습니다.'],
     ] },
-  { name: '통신사 데이터 리포트 플랫폼', types: ['WEB', 'ADMIN'], img: 'images/uplus.jpg',
+  { name: '통신사 데이터 리포트 플랫폼', types: ['WEB', 'ADMIN'], thumb: 'images/thumb/uplus.jpg', img: 'images/uplus.jpg', inWorks: true,
     desc: '통신 데이터를 기반으로 주거인구·지역 등급과 문화·유통시설 방문객을 지도와 리포트로 분석하는 데이터 플랫폼',
     features: [
       ['주거인구 기반 지역 분석 (Homebiz+)', '인구, 외국인, 소득대출, 지역경제, 부동산 중 기준을 고르면 시군구·행정동별 1~5등급을 지도에 표시합니다. 산업과 인프라는 해당 기업·시설만 지도에 표시하고, 마우스를 올리면 이름과 주소를 보여줍니다.'],
@@ -73,7 +106,7 @@ const FEATURED = [
       ['활용사례 · 데이터 실험실', '협력기관 사례, 연구 보고서, 데이터 인사이트를 갤러리 형식으로 게시합니다. 태그·카테고리 필터와 검색, 조회수 기반 인기글로 원하는 콘텐츠를 빠르게 찾을 수 있습니다.'],
       ['구매 데이터 다운로드와 보안', '샘플·단건 데이터는 CSV·Excel로, 대용량 데이터는 AWS 링크로 내려받습니다. 관리자가 설정한 비밀번호를 입력해야 다운로드되고, 3번 틀리면 해당 데이터를 받을 수 없도록 했습니다.'],
     ] },
-  { name: '무역 금융 소통 플랫폼', types: ['WEB', 'ADMIN'], img: 'images/pos.jpg',
+  { name: '무역 금융 소통 플랫폼', types: ['WEB', 'ADMIN'], thumb: 'images/thumb/pos.jpg', img: 'images/pos.jpg', inWorks: true,
     desc: '무역 관련 문서, 대금 정보, 신용장 등 주요 데이터를 통합 관리하고 외부 은행과 실시간으로 소통하며 협업할 수 있는 통합 비즈니스 플랫폼',
     features: [
       ['사용자 그룹별 맞춤 기능', '은행, 영업, 무역금융 그룹별로 필요한 기능을 나눠 제공합니다. 은행은 매입 리스트와 입금 내역, 한도를 조회하고 수정하며, 영업은 무역대금 리스트와 신용장 관리, 공지 작성을 담당합니다. 무역금융 그룹은 두 그룹의 기능에 NEGO(신용장 거래) 데이터 관리를 더해 사용합니다.'],
@@ -81,7 +114,7 @@ const FEATURED = [
       ['실시간 소통', '실시간 채팅으로 직원 간 신속한 커뮤니케이션을 지원합니다. 직원과 은행 사이에도 실시간 채팅으로 바로 소통할 수 있습니다.'],
       ['문서 자동화 및 관리', '신용장 리스트를 확인하고 신규 등록과 수정을 처리하며, 알림 메시지를 제공합니다. OCR 서비스로 이미지 기반 문서를 텍스트로 자동 변환합니다.'],
     ] },
-  { name: '요양병원 IoT 환자 모니터링 플랫폼', types: ['WEB', 'ADMIN'], img: 'images/ra.jpg',
+  { name: '요양병원 IoT 환자 모니터링 플랫폼', types: ['WEB', 'ADMIN'], thumb: 'images/thumb/ra.jpg', img: 'images/ra.jpg', inWorks: true,
     desc: '요양병원 침대에 장착된 IoT 장치로 환자 상태를 실시간 모니터링하고, 장치와 업체를 통합 관리하는 플랫폼',
     features: [
       ['모니터링', '업체 전체 환자의 자세(낙상, 앉음, 누움, 걸터앉음, 자리비움 등)를 실시간으로 확인합니다. 개인별 이력은 엑셀로 다운로드할 수 있고, 시간별 심박수·호흡수 그래프와 자세 그래프를 제공합니다.'],
@@ -96,11 +129,12 @@ const FEATURED = [
 const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CARD_REG = [];   // 카드를 누르면 띄울 상세 내용
 const badgesHTML = p => p.types.map(t => `<span class="chip chip--badge">${escHTML(t)}</span>`).join('');
+const tagsHTML = p => p.tags ? `<span class="thumb__tags">${p.tags.map(t => `<span class="chip chip--badge chip--tag">${escHTML(t)}</span>`).join('')}</span>` : '';
 function workCardHTML(p, large) {
-  const id = CARD_REG.push(p) - 1, name = escHTML(p.name);
+  const id = CARD_REG.push(p) - 1, name = escHTML(p.name), cover = large && p.thumb;
   return `
     <a class="work-card${large ? ' work-card--large' : ''}" href="#" data-card="${id}">
-      <div class="thumb"${p.bg ? ` style="--thumb-bg:${p.bg}"` : ''}><img src="${p.img}" alt="${name} 화면"${large ? ' decoding="async"' : ' loading="lazy"'}></div>
+      <div class="thumb${cover ? ' thumb--cover' : ''}"${p.bg ? ` style="--thumb-bg:${p.bg}"` : ''}><img src="${cover || p.img}" alt="${name} 화면"${large ? ' decoding="async"' : ' loading="lazy"'}>${tagsHTML(p)}</div>
       <div class="work-card__name-wrap"><h3 class="work-card__name">${name}</h3><span class="work-card__badges">${badgesHTML(p)}</span></div>
       <p class="work-card__desc">${escHTML(p.desc)}</p>
     </a>`;
@@ -134,8 +168,11 @@ function workCardHTML(p, large) {
   function open(p) {
     const $ = s => wrap.querySelector(s), media = $('.pmodal__media'), feats = p.features || [];
     media.style.setProperty('--thumb-bg', p.bg || '');
-    wrap.classList.toggle('pmodal--long', !!p.detailImg);
-    media.innerHTML = `<img src="${p.detailImg || p.img}" alt="${escHTML(p.name)} 화면" decoding="async">`;
+    wrap.classList.toggle('pmodal--long', !!(p.detailImg || p.gallery));
+    wrap.classList.toggle('pmodal--gallery', !!p.gallery);
+    media.innerHTML = p.gallery
+      ? p.gallery.map(([src, h, alt], i) => `<img src="${src}" width="1920" height="${h}" alt="${escHTML(p.name)} - ${escHTML(alt)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')
+      : `<img src="${p.detailImg || p.img}" alt="${escHTML(p.name)} 화면" decoding="async">`;
     $('.pmodal__title').textContent = p.name;
     $('.pmodal__badges').innerHTML = badgesHTML(p);
     $('.pmodal__desc').textContent = p.desc;
