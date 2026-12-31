@@ -23,32 +23,42 @@ const TILES = {
 const PARTICLE_VS = `
 precision highp float;
 attribute vec2 aGrid; attribute vec4 aRnd; attribute vec2 aRnd2;
-uniform vec2 uRes; uniform float uTime, uDpr, uFit, uCharge, uBurst, uAfter, uGather, uTilt, uOut, uLight, uIntro, uHalo, uRing, uGrow;
+uniform vec2 uRes; uniform float uTime, uDpr, uFit, uCharge, uBurst, uAfter, uGather, uTilt, uOut, uLight, uIntro, uHalo, uRing, uGrow, uCols;
 uniform vec2 uPtr; uniform float uHover;
 uniform vec3 uTop, uMid, uLow, uGlow;
 varying vec3 vCol; varying float vA, vGlint;
 const float PI = 3.14159265;
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
-/* 물결치는 도넛 표면: u = 둘레, v = 단면 */
-vec3 surf(float u, float v, float t){
-  float amp = .85 + .55 * uCharge;
+/* 물결치는 표면: u = 둘레, v = 단면. 바깥쪽은 둥근 테두리, 안쪽은 가운데까지 이어진 면.
+   돌려주는 값: xyz = 위치, w = 물결 높이 */
+vec4 surf(float u, float v, float t){
+  float amp = .85 + .55 * uCharge, q = min(abs(v / PI - 1.) * 2., 1.);   // q: 가운데 0 → 테두리 1
   float w = .40 * sin(u * 4. + v * 3. + t) + .22 * sin(u * 7. - v * 4. - t * 1.2) + .36 * sin(u * 3. - v * 5. + t * .7) + .15 * sin(u * 11. + v * 5. - t * .9);
   vec3 c = vec3(cos(u), sin(u), 0.);
-  float R = .82 + .018 * sin(u * 3. + t * .5), r = .45 + .088 * w * amp;
-  return c * R + (c * cos(v) + vec3(0., 0., 1.) * sin(v)) * r;
+  float R = .82 + .030 * sin(u * 3. + t * .7) + .026 * sin(u * 2. - t * .5);
+  vec2 m = c.xy * q;   // 가운데는 한 점으로 모이지 않게 평면 물결로 바꿈
+  w = mix(.62 * sin(m.x * 4.4 + m.y * 2.4 + t) + .52 * sin(m.y * 5.2 - m.x * 2.0 - t * .8) + .30 * sin(m.x * 7.2 - m.y * 6.2 + t * .6), w, smoothstep(.25, .95, q));
+  float d = .132 * w * amp, r = .45 + d;
+  if (q < 1.) return vec4(c * R * q + vec3(0., 0., v < PI ? 1. : -1.) * (r + .10 * (1. - q * q)), d);
+  return vec4(c * R + (c * cos(v) + vec3(0., 0., 1.) * sin(v)) * r, d);
 }
 void main(){
   float t = uTime, dust = step(1.5, aGrid.y);
 
-  /* 1) 링: 점들이 격자로 깔린 도넛, 표면이 물결침 */
+  /* 1) 원반: 점들이 격자로 깔린 둥근 표면이 물결침 */
   float u = aGrid.x * 2. * PI + t * .06, v = aGrid.y * 2. * PI;
-  float tt = t * .6, h0 = .012;
-  vec3 ring = surf(u, v, tt);
-  vec3 n = normalize(cross(surf(u + h0, v, tt) - ring, surf(u, v + h0, tt) - ring));
-  vec3 smoothN = normalize(ring - vec3(cos(u), sin(u), 0.) * .82);
+  float tt = t * .8, h0 = .012;
+  vec4 sf = surf(u, v, tt);
+  vec3 ring = sf.xyz, rim0 = vec3(cos(u), sin(u), 0.) * .82;
+  float inner = min(abs(aGrid.y * 2. - 1.) * 2., 1.), side = v < PI ? 1. : -1.;
+  vec3 n = normalize(cross(surf(u + max(h0, h0 / max(inner, .05)), v, tt).xyz - ring, surf(u, v - h0 * side, tt).xyz - ring));
+  vec3 smoothN = inner < 1. ? vec3(0., 0., side) : normalize(ring - rim0);
   if (dot(n, smoothN) < 0.) n = -n;
-  float fold = dot(ring - vec3(cos(u), sin(u), 0.) * .82, smoothN) - .45;   // 솟은 주름 +, 골 -
-  if (dust > .5) { ring = normalize(aRnd.xyz - .5) * (1.1 + 1.6 * aRnd.w); n = vec3(0., 0., 1.); fold = 0.; }
+  float fold = sf.w;   // 솟은 주름 +, 골 -
+  /* 가운데로 갈수록 한 줄의 점 수를 절반씩 줄여 간격을 고르게 */
+  float keep = 1., lvl = -log2(max(inner, .01)), idx = floor(aGrid.x * uCols + .01), step2 = 2.;
+  for (int k = 1; k < 7; k++) { if (mod(idx, step2) > .5) keep *= 1. - smoothstep(float(k) - 1., float(k), lvl); step2 *= 2.; }
+  if (dust > .5) { ring = normalize(aRnd.xyz - .5) * (1.1 + 1.6 * aRnd.w); n = vec3(0., 0., 1.); fold = 0.; keep = 1.; }
   float ry = uPtr.x * .38 + .16 * sin(t * .3) + .10, rx = -uPtr.y * .30 - .24 + .06 * sin(t * .23);
   ring.xz *= rot(ry); ring.yz *= rot(rx); n.xz *= rot(ry); n.yz *= rot(rx);
   vec3 base = ring;
@@ -62,7 +72,7 @@ void main(){
   float rim = pow(1. - clamp(face, 0., 1.), 2.4) * step(0., face);
   float front = smoothstep(-.04, .16, face);
   float ringA = front * (.20 + .80 * pow(lit, 2.5) + .42 * back * back + .95 * rim + 4.2 * max(fold, 0.) - 2.4 * max(-fold, 0.)) + (1. - front) * .035;
-  ringA = clamp(ringA, .035, 1.15);
+  ringA = clamp(ringA, .035, 1.15) * keep;
 
   /* 2) 폭발: 입자마다 방향·속도가 달라 가루처럼 흩어짐 */
   vec3 dir = normalize(base * vec3(1., 1., .7) + (aRnd.xyz - .5) * 1.25 + vec3(0., 0., .15));

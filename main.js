@@ -435,7 +435,7 @@
       c.style.setProperty('--bd', (Math.random() * .35).toFixed(2) + 's');
     });
 
-    /* 입자: 도넛 격자 + 떠다니는 먼지. 섞어 두면 앞쪽 일부만 그려도 고르게 뽑힘 */
+    /* 입자: 둥근 격자 + 떠다니는 먼지. 섞어 두면 앞쪽 일부만 그려도 고르게 뽑힘 */
     const small = !desk.matches, NU = small ? 230 : 380, NV = small ? 78 : 132, GRID = NU * NV;
     const N = GRID + (small ? 900 : 2600), HALO = Math.round(N * .14), rows = [];
     for (let i = 0; i < N; i++) {
@@ -491,7 +491,7 @@
       const unit = Math.min(canvas.width * .37, canvas.height * .325);
       scene.set({
         uRes: [canvas.width / 2, canvas.height / 2], uDpr: dpr, uTime: clock, uFit: unit,
-        uRing: ring * dpr / (unit * 1.31), uGrow: PARTICLE.grow, uCharge: charge, uBurst: burst, uAfter: Math.min(after, 6),
+        uRing: ring * dpr / (unit * 1.31), uGrow: PARTICLE.grow, uCols: NU, uCharge: charge, uBurst: burst, uAfter: Math.min(after, 6),
         uGather: smoothstep(.92, 1.42, s) * burst, uTilt: smoothstep(1.38, 1.9, s), uOut: smoothstep(1.85, 2.5, s),
         uIntro: intro, uPtr: ptr, uHover: hover, uHalo: 1,
       });
