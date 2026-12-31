@@ -1,25 +1,23 @@
 /* 사이트 내용 (index.html 에서 사용) */
-const SITE = {
-  // 함께 일한 브랜드 로고 (logos 폴더) · h = PC 로고 높이(px)
-  clients: [
-    { name: "Kiehl's", img: 'logos/logo01.png', h: 56 },
-    { name: "LG", img: 'logos/logo02.png', h: 52 },
-    { name: "Samsung", img: 'logos/logo03.png', h: 45 },
-    { name: "Courtyard by Marriott", img: 'logos/logo04.png', h: 31 },
-    { name: "Air Busan", img: 'logos/logo05.png', h: 44 },
-    { name: "POSCO International", img: 'logos/logo06.png', h: 40 },
-    { name: "한화정밀기계", img: 'logos/logo07.png', h: 37 },
-    { name: "삼성생명", img: 'logos/logo08.png', h: 45 },
-    { name: "Next Study", img: 'logos/logo09.png', h: 30 },
-    { name: "영신디엔씨", img: 'logos/logo11.png', h: 39 },
-    { name: "Pablo Air", img: 'logos/logo12.png', h: 35 },
-    { name: "kt", img: 'logos/logo13.png', h: 58 },
-    { name: "JW중외제약", img: 'logos/logo14.png', h: 42 },
-    { name: "당신의 포레스트", img: 'logos/logo15.png', h: 43 },
-    { name: "grow V", img: 'logos/logo16.png', h: 39 },
-    { name: "신협", img: 'logos/logo17.png', h: 44 }
-  ],
-};
+/* 함께 일한 브랜드 로고 · h = PC 로고 높이(px) */
+const CLIENTS = [
+  { name: "Kiehl's", img: 'logos/logo01.png', h: 56 },
+  { name: 'LG', img: 'logos/logo02.png', h: 52 },
+  { name: 'Samsung', img: 'logos/logo03.png', h: 45 },
+  { name: 'Courtyard by Marriott', img: 'logos/logo04.png', h: 31 },
+  { name: 'Air Busan', img: 'logos/logo05.png', h: 44 },
+  { name: 'POSCO International', img: 'logos/logo06.png', h: 40 },
+  { name: '한화정밀기계', img: 'logos/logo07.png', h: 37 },
+  { name: '삼성생명', img: 'logos/logo08.png', h: 45 },
+  { name: 'Next Study', img: 'logos/logo09.png', h: 30 },
+  { name: '영신디엔씨', img: 'logos/logo11.png', h: 39 },
+  { name: 'Pablo Air', img: 'logos/logo12.png', h: 35 },
+  { name: 'kt', img: 'logos/logo13.png', h: 58 },
+  { name: 'JW중외제약', img: 'logos/logo14.png', h: 42 },
+  { name: '당신의 포레스트', img: 'logos/logo15.png', h: 43 },
+  { name: 'grow V', img: 'logos/logo16.png', h: 39 },
+  { name: '신협', img: 'logos/logo17.png', h: 44 },
+];
 
 /* 작업 목록 (위에서부터 순서대로)
    name 이름 · types 배지 · desc 설명 · img 썸네일 · detailImg 세로로 긴 상세 이미지 · bg 여백 색 */
@@ -50,8 +48,8 @@ const PROJECTS = [
    inWorks: true 면 아래 작업 목록 (07) 끝에도 함께 보여줌
    gallery: [['이미지', 세로 크기, '설명'], ...] 가 있으면 글 없이 이미지만 이어서 보여줌 (가로 1920 기준) */
 const FEATURED = [
-  { name: '오늘의 집중', tags: ['AI', 'LLM'], types: ['WEB', 'ADMIN'], thumb: 'images/thumb/today.jpg',
-    desc: '사람과 프로젝트의 상태를 함께 보여주고, 놓치기 쉬운 위험신호를 먼저 알려주는 프로젝트 관리 플랫폼',
+  { name: "Today's Task(오늘의 집중)", tags: ['AI', 'LLM'], types: ['WEB', 'ADMIN'], thumb: 'images/thumb/today.jpg',
+    desc: '데이터로 사람과 프로젝트를 살피고, AI가 위험신호와 일정 리스크를 먼저 알려주는 1인 관리자용 운영 플랫폼',
     gallery: [
       ['images/today/today1.jpg', 5400, '표지, 개요, 리서치'],
       ['images/today/today2.jpg', 5702, '페르소나, 여정 지도'],
@@ -60,8 +58,8 @@ const FEATURED = [
       ['images/today/today5.jpg', 4837, '관리자 화면, AI 분석'],
       ['images/today/today6.jpg', 4266, '모바일 화면, 마무리'],
     ] },
-  { name: '나도그래', tags: ['AI', 'LLM', '숏폼영상', '마케팅'], types: ['APP', 'WEB', 'ADMIN'], thumb: 'images/thumb/nado.jpg',
-    desc: '지금 느끼는 감정으로 사람과 사람을 연결하는 소셜 플랫폼',
+  { name: 'Nadograe(나도그래)', tags: ['AI', 'LLM', '숏폼영상', '마케팅'], types: ['APP', 'WEB', 'ADMIN'], thumb: 'images/thumb/nado.jpg',
+    desc: '감정 기반 AI 매칭 소셜 플랫폼. 기획부터 개발, 마케팅, 홍보까지 AI를 활용해 진행',
     gallery: [
       ['images/nado/nado01.jpg', 1700, '표지'],
       ['images/nado/nado02.jpg', 1240, '숏폼 성과 요약'],
@@ -162,11 +160,12 @@ function workCardHTML(p, large) {
       </div>
     </div>`;
   document.body.appendChild(wrap);
-  const box = wrap.querySelector('.pmodal__box');
+  const $ = s => wrap.querySelector(s), box = $('.pmodal__box');
+  const isOpen = () => wrap.classList.contains('is-open');
   let lastFocus = null;
 
   function open(p) {
-    const $ = s => wrap.querySelector(s), media = $('.pmodal__media'), feats = p.features || [];
+    const media = $('.pmodal__media'), feats = p.features || [];
     media.style.setProperty('--thumb-bg', p.bg || '');
     wrap.classList.toggle('pmodal--long', !!(p.detailImg || p.gallery));
     wrap.classList.toggle('pmodal--gallery', !!p.gallery);
@@ -191,13 +190,13 @@ function workCardHTML(p, large) {
   }
   // 긴 상세 창: 글 영역을 자기 높이만큼 이미지 위로 겹침
   function fitLong() {
-    const body = wrap.querySelector('.pmodal__body');
+    const body = $('.pmodal__body');
     body.style.removeProperty('--body-h-neg');
     if (wrap.classList.contains('pmodal--long')) body.style.setProperty('--body-h-neg', -body.offsetHeight + 'px');
   }
-  addEventListener('resize', () => { if (wrap.classList.contains('is-open')) fitLong(); });
+  addEventListener('resize', () => { if (isOpen()) fitLong(); });
   function close() {
-    if (!wrap.classList.contains('is-open')) return;
+    if (!isOpen()) return;
     wrap.classList.remove('is-open');
     wrap.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('is-modal-open');
@@ -210,7 +209,7 @@ function workCardHTML(p, large) {
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') close();
-    if (e.key === 'Tab' && wrap.classList.contains('is-open')) {   // 창 안에서만 이동
+    if (e.key === 'Tab' && isOpen()) {   // 창 안에서만 이동
       e.preventDefault(); box.querySelector('button').focus();
     }
   });

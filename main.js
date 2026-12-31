@@ -11,11 +11,15 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pad = n => String(n).padStart(2, '0');
   const el = (cls, tag = 'div') => { const e = document.createElement(tag); e.className = cls; return e; };
+  const setNav = (nav, i, n) => {   // 슬라이더 위치 표시
+    $('.slider-nav__count', nav).textContent = `${pad(i + 1)} / ${pad(n)}`;
+    $('.slider-nav__bar', nav).style.width = (i + 1) / n * 100 + '%';
+  };
   const header = $('[data-site-header]');
   const headerH = () => header.offsetHeight;
 
   /* ---------- 내용 채우기 ---------- */
-  $('#clients').innerHTML = SITE.clients.map(c =>
+  $('#clients').innerHTML = CLIENTS.map(c =>
     `<li class="clients__logo"><img src="${escHTML(c.img)}" alt="${escHTML(c.name)}" style="--h:${c.h}px" decoding="async"></li>`).join('');
 
   $('#featured').innerHTML = FEATURED.map(p => workCardHTML(p, true)).join('');
@@ -27,6 +31,7 @@
     header.classList.toggle('is-scrolled', t ? $('.hero__fit').getBoundingClientRect().top < 0 && t.getBoundingClientRect().top < headerH() - 8 : scrollY > 4);
   };
   addEventListener('scroll', onHeader, { passive: true }); onHeader();
+
   /* ---------- 부드러운 스크롤 · 맨 위로 버튼 ---------- */
   const smooth = () => ok() ? 'smooth' : 'auto';
   document.addEventListener('click', e => {
@@ -225,9 +230,8 @@
     const sec = $('[data-process]'), pin = $('.process__pin', sec), scene = $('.process__scene', sec);
     const inner = $('.process__inner', sec), line = $('.process__line', sec);
     const screens = $$('.process__screen', sec), texts = $$('.process__text', sec), chips = $$('.process__steps .chip', sec);
-    const wrap = $('.process__screens', sec);
-    const N = chips.length;
-    let cur = -1, stepLen = 0, top = 0, pinned = false, loop;
+    const wrap = $('.process__screens', sec), N = chips.length;
+    let cur = -1, stepLen = 0, stick = 0, pinned = false, loop;
 
     const play = i => {
       const s = screens[i];
@@ -249,7 +253,7 @@
     new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { play(Math.max(cur, 0)); io.disconnect(); } }, { threshold: .3 }).observe(wrap);
 
     chips.forEach((c, k) => c.addEventListener('click', () => {
-      if (pinned) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - (parseFloat(sec.style.getPropertyValue('--process-top')) || top) + k * stepLen + stepLen * .3, behavior: smooth() });
+      if (pinned) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - stick + (k + .3) * stepLen, behavior: smooth() });
       else setStep(k);
     }));
     setStep(0);
@@ -257,28 +261,21 @@
     tasks.push({
       measure() {
         sec.classList.remove('is-motion');
-        top = headerH();
-        const avail = innerHeight - top;
-        const cs = getComputedStyle(inner);
-        const contentH = inner.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-        pinned = ok() && avail >= contentH;
+        const top = headerH(), avail = innerHeight - top, cs = getComputedStyle(inner), pt = parseFloat(cs.paddingTop);
+        pinned = ok() && avail >= inner.offsetHeight - pt - parseFloat(cs.paddingBottom);
         sec.classList.toggle('is-motion', pinned);
         if (!pinned) return;
         stepLen = Math.round(avail * .6);
         const sceneH = scene.offsetHeight;
         // 아래 끝이 화면 아래에 닿을 때 고정 (화면이 낮으면 내용 위 끝을 머리말 바로 아래로)
-        const st = Math.max(innerHeight - sceneH, top - parseFloat(cs.paddingTop));
-        sec.style.setProperty('--process-top', st + 'px');
-        sec.style.setProperty('--process-pin-h', (sceneH + stepLen * (N - 1) + stepLen * .5) + 'px');
+        stick = Math.max(innerHeight - sceneH, top - pt);
+        sec.style.setProperty('--process-top', stick + 'px');
+        sec.style.setProperty('--process-pin-h', sceneH + stepLen * (N - .5) + 'px');
       },
       update() {
-        const r = pin.getBoundingClientRect();
         // 연결선: 섹션이 아래에서 들어오는 동안 위→아래로 그려짐
         if (ok()) line.style.setProperty('--line-p', clamp((innerHeight - line.getBoundingClientRect().top) / (innerHeight * .35), 0, 1).toFixed(3));
-        if (!pinned) return;
-        const st = parseFloat(sec.style.getPropertyValue('--process-top')) || top;
-        const passed = st - r.top;
-        setStep(clamp(Math.floor(passed / stepLen + .0001), 0, N - 1));
+        if (pinned) setStep(clamp(Math.floor((stick - pin.getBoundingClientRect().top) / stepLen + .0001), 0, N - 1));
       }
     });
   })();
@@ -287,27 +284,21 @@
   (function () {
     const list = $('.services__list'), nav = $('[data-nav-for="services"]');
     const n = list.children.length;
-    const set = () => {
-      const i = clamp(Math.round(list.scrollLeft / (list.children[0].offsetWidth + 16)), 0, n - 1);
-      $('.slider-nav__count', nav).textContent = `${pad(i + 1)} / ${pad(n)}`;
-      $('.slider-nav__bar', nav).style.width = ((i + 1) / n * 100) + '%';
-    };
+    const set = () => setNav(nav, clamp(Math.round(list.scrollLeft / (list.children[0].offsetWidth + 16)), 0, n - 1), n);
     list.addEventListener('scroll', set, { passive: true }); set();
   })();
 
   /* ---------- 06 대표 프로젝트: 세로 스크롤 → 가로 이동 ---------- */
   (function () {
     const sec = $('[data-projects]'), pin = $('.projects__pin', sec), inner = $('.projects__inner', sec);
-    const viewport = $('.projects__viewport', sec), track = $('.projects__track', sec);
+    const viewport = $('.projects__viewport', sec), track = $('.projects__track', sec), slider = $('.projects__slider', sec);
     const cards = [...track.children], n = cards.length, nav = $('[data-nav-for="projects"]', sec);
     const [prev, next] = $$('.slider-nav__arrows .btn', sec);
-    let travel = 0, top = 0, motion = false, idx = 0;
+    let travel = 0, stick = 0, motion = false, idx = 0;
 
     const stops = () => cards.map(c => Math.min(c.offsetLeft, travel));
     const showIdx = i => {
-      idx = i;
-      $('.slider-nav__count', nav).textContent = `${pad(i + 1)} / ${pad(n)}`;
-      $('.slider-nav__bar', nav).style.width = ((i + 1) / n * 100) + '%';
+      idx = i; setNav(nav, i, n);
       prev.disabled = i === 0; next.disabled = i >= n - 1;
     };
     const nearest = x => { const s = stops(); let b = 0; s.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(s[b] - x)) b = i; }); return b; };
@@ -316,7 +307,7 @@
     next.addEventListener('click', () => go(idx + 1));
     function go(i) {
       i = clamp(i, 0, n - 1);
-      if (motion) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - parseFloat(sec.style.getPropertyValue('--projects-top')) + stops()[i], behavior: smooth() });
+      if (motion) scrollTo({ top: pin.getBoundingClientRect().top + scrollY - stick + stops()[i], behavior: smooth() });
       else viewport.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: smooth() });
     }
     viewport.addEventListener('scroll', () => { if (!motion) showIdx(nearest(viewport.scrollLeft)); }, { passive: true });
@@ -326,37 +317,28 @@
         sec.classList.remove('is-motion', 'is-fit');
         sec.style.removeProperty('--projects-thumb-h');
         track.style.transform = '';
-        top = headerH();
-        const avail = innerHeight - top;
+        const top = headerH(), room = innerHeight - top - 80;
+        const cs = getComputedStyle(inner), pt = parseFloat(cs.paddingTop), pads = pt + parseFloat(cs.paddingBottom);
         travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        const cs = getComputedStyle(inner);
-        const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
-        const contentH = inner.offsetHeight - pt - pb;
-        const slider = $('.projects__slider', sec);
         motion = ok() && desk.matches && travel > 0;
-        if (motion && contentH > avail - 80) {
-          // 제목까지는 안 들어가면 카드 줄만 화면에 남기고, 그래도 크면 썸네일 높이를 줄여 맞춘다
-          const thumb = $('.thumb', track);
-          const sliderH = slider.offsetHeight;
-          if (sliderH > avail - 80) {
-            const th = Math.max(340, thumb.offsetHeight - (sliderH - (avail - 80)));
-            sec.classList.add('is-fit'); sec.style.setProperty('--projects-thumb-h', th + 'px');
-          }
+        // 카드 줄이 화면보다 크면 썸네일 높이를 줄여 맞춘다
+        const over = slider.offsetHeight - room;
+        if (motion && inner.offsetHeight - pads > room && over > 0) {
+          const th = Math.max(340, $('.thumb', track).offsetHeight - over);
+          sec.classList.add('is-fit'); sec.style.setProperty('--projects-thumb-h', th + 'px');
         }
         sec.classList.toggle('is-motion', motion);
         if (!motion) { showIdx(nearest(viewport.scrollLeft)); return; }
         const sceneH = inner.offsetHeight;
-        const sliderTop = slider.offsetTop;
-        let st;
-        if (sceneH - pt - pb <= avail - 80) st = Math.max(innerHeight - sceneH, top - pt);                       // 다 들어가면 아래 끝을 화면 아래에
-        else st = top + (avail - slider.offsetHeight) / 2 - sliderTop;                           // 아니면 카드 줄을 가운데에 (제목은 위로 지나감)
-        sec.style.setProperty('--projects-top', st + 'px');
-        sec.style.setProperty('--projects-pin-h', (sceneH + travel) + 'px');
+        stick = sceneH - pads <= room
+          ? Math.max(innerHeight - sceneH, top - pt)                                   // 다 들어가면 아래 끝을 화면 아래에
+          : top + (innerHeight - top - slider.offsetHeight) / 2 - slider.offsetTop;    // 아니면 카드 줄을 가운데에 (제목은 위로 지나감)
+        sec.style.setProperty('--projects-top', stick + 'px');
+        sec.style.setProperty('--projects-pin-h', sceneH + travel + 'px');
       },
       update() {
         if (!motion) return;
-        const st = parseFloat(sec.style.getPropertyValue('--projects-top'));
-        const x = clamp(st - pin.getBoundingClientRect().top, 0, travel);
+        const x = clamp(stick - pin.getBoundingClientRect().top, 0, travel);
         track.style.transform = `translate3d(${-x}px,0,0)`;
         showIdx(nearest(x));
       }
@@ -369,8 +351,7 @@
       ['.intro__lead', ':scope > *'], ['.intro__facts', ':scope > .fact'],
       ['.numbers .v-line', null], ['.numbers__text', ':scope > *'], ['.clients', null],
       ['.services .section-head', ':scope > *'], ['.services__slider', '.service-card'],
-      ['.projects__head', '.section-head > *'],
-      ['.works__list > li', null],
+      ['.projects__head', '.section-head > *'], ['.works__list > li', null],
     ];
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
